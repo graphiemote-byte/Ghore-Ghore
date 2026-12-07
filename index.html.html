@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ঘরে ঘরে – আপনার পরিবারের বাজার ও সেবা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#14532d;--g2:#1d6b3d;--gl:#e8f1ea;--y:#e6a817;--yd:#b57f00;--ink:#18241c;--muted:#5f6d64;--bg:#f3f5f1;--w:#fff;--line:#e1e7de;--sh:0 1px 2px rgba(20,40,28,.06),0 6px 18px rgba(20,40,28,.07);--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{background:var(--w);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;font-weight:700;color:var(--g);line-height:1.1}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:22px}
+.logo small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.call{background:var(--g);color:#fff;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px;white-space:nowrap;font-size:16px}
+.call:hover{background:var(--g2)}
+.page{display:none;padding-bottom:48px}
+.page.show{display:block}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(230,168,23,.28) 0,transparent 38%),radial-gradient(circle at 8% 110%,rgba(255,255,255,.1) 0,transparent 40%),linear-gradient(135deg,#0f4426,#1d6b3d);color:#fff;padding:46px 0 78px}
+.hero h1{font-size:clamp(28px,5.6vw,44px);line-height:1.28;margin:0 0 12px;font-weight:700;max-width:16em}
+.hero p{margin:0;font-size:19px;max-width:32em;color:rgba(255,255,255,.88)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:-48px}
+.mcard{background:var(--w);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,40,28,.14)}
+.mcard .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:var(--gl)}
+.mcard:nth-child(2) .ic{background:#fbeede}
+.mcard:nth-child(3) .ic{background:#e6eefb}
+.mcard h2{margin:6px 0 0;font-size:23px;color:var(--ink);line-height:1.3}
+.mcard p{margin:0;color:var(--muted);flex:1;font-size:16px}
+.mcard .go{margin-top:10px;background:var(--g);color:#fff;font-weight:600;border-radius:12px;padding:12px;text-align:center}
+.mcard:hover .go{background:var(--g2)}
+.how{padding:44px 0 8px}
+.how h2{font-size:24px;margin:0 0 16px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--w);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.step i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:var(--y);color:#2b2100;font-weight:700;display:grid;place-items:center}
+.step b{display:block;font-size:18px;line-height:1.35}
+.step span{color:var(--muted);font-size:15.5px;line-height:1.5;display:block;margin-top:2px}
+.top{background:var(--w);border-bottom:1px solid var(--line);padding:18px 0 20px}
+.back{display:inline-block;color:var(--g);font-weight:600;text-decoration:none;font-size:16px;padding:4px 0;margin-bottom:6px}
+.back:hover{text-decoration:underline}
+.top h1{margin:0;font-size:30px;color:var(--g);line-height:1.3}
+.top p{margin:4px 0 0;color:var(--muted)}
+.sec{padding-top:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px}
+.tab{flex:0 0 auto;background:var(--w);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;color:var(--ink)}
+.tab:hover{border-color:var(--g)}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.item{background:var(--w);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:var(--sh)}
+.item.on{border-left-color:var(--g);background:#f3faf5}
+.item b{display:block;font-size:18px;line-height:1.35}
+.item span{font-size:14px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g);background:var(--w);color:var(--g);font-size:24px;font-weight:600;line-height:1}
+.qty button:hover{background:var(--gl)}
+.qty button.add{width:auto;border-radius:999px;padding:0 18px;font-size:16px;font-weight:600;background:var(--g);color:#fff}
+.qty button.add:hover{background:var(--g2)}
+.qty output{min-width:36px;text-align:center;font-weight:700;font-size:18px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--w);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.card.on{border-color:var(--g);background:#f3faf5}
+.card .ic{width:56px;height:56px;border-radius:16px;background:var(--gl);display:grid;place-items:center;font-size:30px;margin-bottom:4px}
+.card h3{margin:0;font-size:21px;line-height:1.35}
+.card p{margin:0 0 8px;color:var(--muted);flex:1;font-size:16px}
+.big{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font-weight:600;font-size:18px;text-decoration:none;text-align:center}
+.big.y{background:var(--y);color:#2b2100}
+.big.y:hover{background:#f0b52b}
+.big.gr{background:var(--g);color:#fff}
+.big.gr:hover{background:var(--g2)}
+.card.on .big{background:var(--w);color:var(--g);border:1.5px solid var(--g)}
+.box{background:var(--w);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px;box-shadow:var(--sh)}
+.box h3{margin:0 0 2px;font-size:22px;color:var(--g)}
+label{display:block;font-weight:600;margin:16px 0 5px;font-size:16px}
+input,textarea,select{width:100%;font:inherit;padding:12px 13px;border:1.5px solid #cfd8cc;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(29,107,61,.18)}
+textarea{min-height:88px;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:620px){.cols{grid-template-columns:1fr}.hero{padding:34px 0 70px}.hero p{font-size:17px}}
+.sum{margin:8px 0 0;padding:0;list-style:none}
+.sum li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.x{border:0;background:none;color:#b3261e;font-weight:600;font-size:15px}
+.note{background:#fff7de;border:1px solid #f0d98a;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15.5px}
+.msg{margin-top:14px;display:none}
+.bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;background:var(--g);color:#fff;z-index:30;padding:9px 12px 9px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:640px;margin:0 auto}
+.bar.show{display:block}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+.bar .big{padding:10px 22px;font-size:17px;border-radius:999px}
+body.hasbar{padding-bottom:84px}
+footer{background:#0f3d22;color:rgba(255,255,255,.85);padding:30px 0;text-align:center;margin-top:10px}
+footer .fl{font-size:24px;font-weight:700;color:#fff}
+footer a{color:var(--y);font-weight:700;text-decoration:none}
+footer small{opacity:.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="mark">ঘ</span><span>ঘরে ঘরে<small>আপনার পরিবারের পাশে</small></span></a>
+    <a class="call" id="callTop" href="tel:+8801XXXXXXXXX">📞 ফোন করুন</a>
+  </div>
+</header>
+
+<!-- ============ প্রথম পাতা ============ -->
+<main class="page" id="p-home">
+  <div class="hero"><div class="wrap">
+    <h1>বিদেশে থেকেও পরিবারের বাজার ও সেবা, এখন এক ক্লিকে</h1>
+    <p>আপনি অর্ডার দিন, আমরা আপনার প্রিয়জনের বাসায় পৌঁছে দেব।</p>
+  </div></div>
+  <div class="wrap">
+    <div class="menu">
+      <a class="mcard" href="#bazar"><div class="ic">🛒</div><h2>বাজার অর্ডার</h2><p>মাংস, মাছ, সবজি, ফলমূল ও মুদি – বাসায় পৌঁছে দেব।</p><div class="go">বাজার করুন</div></a>
+      <a class="mcard" href="#nurse"><div class="ic">👩‍⚕️</div><h2>নার্স ও যত্ন সেবা</h2><p>নার্স, রোগী ও বয়স্কদের যত্ন, ওষুধ পৌঁছানো।</p><div class="go">সেবা নিন</div></a>
+      <a class="mcard" href="#other"><div class="ic">📝</div><h2>অন্য যেকোনো কাজ</h2><p>বিল জমা, কাগজপত্র আনা, মেরামত – যা লাগবে জানান।</p><div class="go">কাজ জানান</div></a>
+    </div>
+    <div class="how">
+      <h2>কীভাবে কাজ করে</h2>
+      <div class="steps">
+        <div class="step"><i>১</i><div><b>অর্ডার দিন</b><span>যা লাগবে বেছে নিন, ঠিকানা লিখুন।</span></div></div>
+        <div class="step"><i>২</i><div><b>আমরা ব্যবস্থা করি</b><span>আপনার অর্ডার হোয়াটসঅ্যাপে পেয়ে আমরা যোগাযোগ করি।</span></div></div>
+        <div class="step"><i>৩</i><div><b>বাসায় পৌঁছে যায়</b><span>বাজার বা সেবা আপনার প্রিয়জনের কাছে পৌঁছে যায়।</span></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ বাজার পাতা ============ -->
+<main class="page" id="p-bazar">
+  <div class="top"><div class="wrap">
+    <a class="back" href="#home">← প্রথম পাতায় যান</a>
+    <h1>🛒 বাজার অর্ডার</h1>
+    <p>ধরন বেছে নিন, তারপর যা লাগবে তার পাশে "+ নিন" চাপুন।</p>
+  </div></div>
+  <div class="wrap sec">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="items" id="items"></div>
+    <label for="extra">তালিকায় নেই এমন কিছু লাগলে এখানে লিখুন</label>
+    <textarea id="extra" placeholder="যেমন: ২ প্যাকেট সেমাই, ১টি সাবান"></textarea>
+    <div class="note">দাম বাজারদর অনুযায়ী। বাজার করার পর আপনাকে জানানো হবে।</div>
+    <div class="box" id="bform-sum"><h3>আপনার বাজারের তালিকা</h3><ul class="sum" id="sum"></ul></div>
+    <div id="bform"></div>
+  </div>
+</main>
+
+<!-- ============ নার্স ও যত্ন সেবা পাতা ============ -->
+<main class="page" id="p-nurse">
+  <div class="top"><div class="wrap">
+    <a class="back" href="#home">← প্রথম পাতায় যান</a>
+    <h1>👩‍⚕️ নার্স ও যত্ন সেবা</h1>
+    <p>যে সেবা লাগবে তার বোতামে চাপ দিন (একাধিক বাছাই করা যাবে)।</p>
+  </div></div>
+  <div class="wrap sec">
+    <div class="svc" id="svc"></div>
+    <div id="nform"></div>
+  </div>
+</main>
+
+<!-- ============ অন্য যেকোনো কাজ পাতা ============ -->
+<main class="page" id="p-other">
+  <div class="top"><div class="wrap">
+    <a class="back" href="#home">← প্রথম পাতায় যান</a>
+    <h1>📝 অন্য যেকোনো কাজ</h1>
+    <p>দেশে আপনার যে কাজ করানো দরকার, এখানে জানান।</p>
+  </div></div>
+  <div class="wrap sec">
+    <div id="oform"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">ঘরে ঘরে</div>
+    <p style="margin:6px 0">যেকোনো সময় ফোন করুন: <a id="callFoot" href="tel:+8801XXXXXXXXX">০১XXXXXXXXX</a></p>
+    <small>যশোর, খুলনা বিভাগ</small>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div id="cnt" style="font-weight:600">কিছু বাছাই করা হয়নি</div>
+    <button class="big y" id="goForm">অর্ডার দিন</button>
+  </div>
+</div>
+
+<script>
+/* ===== এখানে আপনার তথ্য বদলান ===== */
+const WHATSAPP = "8801XXXXXXXXX";   // হোয়াটসঅ্যাপ নম্বর (কোডসহ, + ছাড়া)
+const PHONE_SHOW = "০১XXXXXXXXX";   // ফুটারে দেখানোর নম্বর
+const PHONE_LINK = "+8801XXXXXXXXX"; // ফোন করার লিংক
+const CATS = {
+ "🥩 মাংস":[["গরুর মাংস","কেজি"],["খাসির মাংস","কেজি"],["ব্রয়লার মুরগি","কেজি"],["দেশি মুরগি","কেজি"],["হাঁসের মাংস","কেজি"],["কবুতর","জোড়া"]],
+ "🐟 মাছ":[["রুই মাছ","কেজি"],["কাতলা মাছ","কেজি"],["ইলিশ মাছ","কেজি"],["তেলাপিয়া","কেজি"],["পাঙ্গাস","কেজি"],["চিংড়ি","কেজি"],["ছোট মাছ","কেজি"]],
+ "🥬 সবজি":[["আলু","কেজি"],["পেঁয়াজ","কেজি"],["রসুন","কেজি"],["আদা","কেজি"],["টমেটো","কেজি"],["বেগুন","কেজি"],["ফুলকপি","পিস"],["বাঁধাকপি","পিস"],["লাউ","পিস"],["কাঁচা মরিচ","কেজি"],["শসা","কেজি"],["লেবু","হালি"],["শাক","আঁটি"]],
+ "🍎 ফলমূল":[["কলা","হালি"],["আপেল","কেজি"],["কমলা","কেজি"],["আঙুর","কেজি"],["পেয়ারা","কেজি"],["পেঁপে","পিস"],["মৌসুমি ফল","কেজি"]],
+ "🛍️ মুদি ও অন্যান্য":[["চাল","কেজি"],["ডাল","কেজি"],["সয়াবিন তেল","লিটার"],["ডিম","হালি"],["দুধ","লিটার"],["আটা","কেজি"],["চিনি","কেজি"],["লবণ","কেজি"],["বিস্কুট","প্যাকেট"],["পাউরুটি","পিস"]]
+};
+const SERVICES = [
+ ["👩‍⚕️","নার্স সেবা","বাসায় অভিজ্ঞ নার্স পাঠানো হবে – দিনে বা রাতে।"],
+ ["🧓","রোগী ও বয়স্কদের যত্ন","বাবা-মা বা অসুস্থ আত্মীয়ের দেখাশোনার জন্য লোক।"],
+ ["💊","ওষুধ পৌঁছে দেওয়া","ফার্মেসি থেকে ওষুধ কিনে বাসায় পৌঁছে দেওয়া।"],
+ ["🏥","ডাক্তার/হাসপাতালে নেওয়া","রোগীকে ডাক্তারের কাছে নিয়ে যাওয়া ও ফিরিয়ে আনা।"]
+];
+const OTHER_TYPES = ["বিল জমা দেওয়া","কাগজপত্র আনা/জমা দেওয়া","মেরামতের কাজ","বাসা পরিষ্কার","অন্য কাজ"];
+/* ================================== */
+
+const $ = id => document.getElementById(id);
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const step = u => u === "কেজি" ? 0.5 : 1;
+const cart = {}; let picked = []; let curCat = Object.keys(CATS)[0];
+$("callTop").href = $("callFoot").href = "tel:" + PHONE_LINK;
+$("callFoot").textContent = PHONE_SHOW;
+
+/* ----- সব ফর্মে একই তথ্যের ঘর ----- */
+function form(p, title, extra, btn){
+  return `<div class="box"><h3>${title}</h3>${extra}
+  <div class="cols">
+   <div><label for="${p}yn">আপনার নাম</label><input id="${p}yn" autocomplete="name"></div>
+   <div><label for="${p}yp">আপনার ফোন / হোয়াটসঅ্যাপ (দেশের কোডসহ)</label><input id="${p}yp" type="tel" inputmode="tel" placeholder="+966 5xxxxxxxx"></div>
+   <div><label for="${p}rn">যার বাসায় পৌঁছাবে তার নাম</label><input id="${p}rn"></div>
+   <div><label for="${p}rp">তার ফোন নম্বর</label><input id="${p}rp" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+  </div>
+  <label for="${p}ad">তার পুরো ঠিকানা</label><textarea id="${p}ad" placeholder="গ্রাম/মহল্লা, থানা, জেলা"></textarea>
+  <label for="${p}tm">কখন লাগবে?</label>
+  <select id="${p}tm"><option>আজই</option><option>আগামীকাল সকাল</option><option>আগামীকাল বিকাল</option><option>যত দ্রুত সম্ভব</option></select>
+  <label for="${p}nt">বিশেষ কিছু বলার থাকলে</label><textarea id="${p}nt"></textarea>
+  <div style="margin-top:20px"><button class="big y" style="width:100%" id="${p}send">✅ ${btn}</button></div>
+  <div class="note msg" id="${p}msg" role="status"></div></div>`;
+}
+function showMsg(p, t){ const m = $(p+"msg"); m.textContent = t; m.style.display = "block"; m.scrollIntoView({block:"center"}); }
+function send(p, heading, body){
+  const v = id => $(p+id).value.trim();
+  if (!v("yn") || !v("yp")) return showMsg(p, "আপনার নাম ও ফোন নম্বর লিখুন।");
+  if (!v("rn") || !v("rp") || !v("ad")) return showMsg(p, "যার বাসায় পৌঁছাবে তার নাম, ফোন ও ঠিকানা লিখুন।");
+  let t = `*${heading} – ঘরে ঘরে*\n\n${body}\n\n*অর্ডারদাতা:* ${v("yn")} (${v("yp")})\n*যার বাসায়:* ${v("rn")} (${v("rp")})\n*ঠিকানা:* ${v("ad")}\n*সময়:* ${$(p+"tm").value}`;
+  if (v("nt")) t += "\n*বিশেষ কথা:* " + v("nt");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t), "_blank");
+  showMsg(p, "ধন্যবাদ! হোয়াটসঅ্যাপ খুলেছে – সেখানে পাঠানোর বোতাম চাপলে আমাদের কাছে পৌঁছাবে। না খুললে ফোন করুন: " + PHONE_SHOW);
+}
+
+/* ----- বাজার ----- */
+function renderTabs(){
+  $("tabs").innerHTML = "";
+  Object.keys(CATS).forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.textContent = c; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", c === curCat);
+    b.onclick = () => { curCat = c; renderTabs(); renderItems(); };
+    $("tabs").appendChild(b);
+  });
+}
+function renderItems(){
+  $("items").innerHTML = "";
+  CATS[curCat].forEach(([name, unit]) => {
+    const q = cart[name] ? cart[name].q : 0;
+    const d = document.createElement("div");
+    d.className = "item" + (q ? " on" : "");
+    d.innerHTML = `<div><b>${name}</b><span>প্রতি ${unit}</span></div><div class="qty">${q
+      ? `<button aria-label="কমান">−</button><output>${bn(q)}</output><button aria-label="বাড়ান">+</button>`
+      : `<button class="add">+ নিন</button>`}</div>`;
+    const bs = d.querySelectorAll("button");
+    if (q) { bs[0].onclick = () => change(name, unit, -1); bs[1].onclick = () => change(name, unit, 1); }
+    else bs[0].onclick = () => change(name, unit, 1);
+    $("items").appendChild(d);
+  });
+}
+function change(name, unit, dir){
+  const q = Math.max(0, (cart[name] ? cart[name].q : 0) + dir * step(unit));
+  if (q) cart[name] = {q, unit}; else delete cart[name];
+  renderItems(); renderSum();
+}
+function renderSum(){
+  const keys = Object.keys(cart);
+  $("sum").innerHTML = keys.length
+    ? keys.map(k => `<li><span>${k} – ${bn(cart[k].q)} ${cart[k].unit}</span><button class="x" data-k="${k}">বাদ দিন</button></li>`).join("")
+    : `<li style="border:0;color:var(--muted)">এখনো কিছু বাছাই করা হয়নি।</li>`;
+  $("sum").querySelectorAll(".x").forEach(b => b.onclick = () => { delete cart[b.dataset.k]; renderItems(); renderSum(); });
+  $("cnt").textContent = keys.length ? `✔ ${bn(keys.length)}টি জিনিস বাছাই করা হয়েছে` : "কিছু বাছাই করা হয়নি";
+}
+$("bform").innerHTML = form("b", "কোথায় পৌঁছাবে?", "", "বাজারের অর্ডার পাঠান");
+$("bsend").onclick = () => {
+  const keys = Object.keys(cart), ex = $("extra").value.trim();
+  if (!keys.length && !ex) return showMsg("b", "অন্তত একটি জিনিস বাছাই করুন বা লিখুন।");
+  let body = keys.length ? "*বাজার:*\n" + keys.map(k => `• ${k} – ${cart[k].q} ${cart[k].unit}`).join("\n") : "";
+  if (ex) body += (body ? "\n\n" : "") + "*অন্যান্য মাল:* " + ex;
+  send("b", "নতুন বাজার অর্ডার", body);
+};
+$("goForm").onclick = () => $("bform").scrollIntoView({behavior:"smooth"});
+
+/* ----- নার্স ও যত্ন সেবা ----- */
+SERVICES.forEach(([ic, t, d]) => {
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p><button class="big gr">এই সেবা চাই</button>`;
+  const b = c.querySelector("button");
+  b.onclick = () => {
+    if (picked.includes(t)) { picked = picked.filter(s => s !== t); c.classList.remove("on"); b.textContent = "এই সেবা চাই"; }
+    else { picked.push(t); c.classList.add("on"); b.textContent = "✔ বাছাই করা হয়েছে"; }
+  };
+  $("svc").appendChild(c);
+});
+$("nform").innerHTML = form("n", "রোগীর তথ্য ও ঠিকানা",
+  `<label for="nduty">কেমন সময়ের জন্য লাগবে?</label>
+   <select id="nduty"><option>দিনে (১২ ঘণ্টা)</option><option>রাতে (১২ ঘণ্টা)</option><option>২৪ ঘণ্টা</option><option>শুধু একবারের জন্য</option></select>
+   <label for="ncond">রোগীর অবস্থা (সংক্ষেপে)</label><textarea id="ncond" placeholder="যেমন: বয়স ৭৫, স্ট্রোকের পর বিছানায় আছেন"></textarea>`, "নার্স/যত্ন সেবার অনুরোধ পাঠান");
+$("nsend").onclick = () => {
+  if (!picked.length) return showMsg("n", "ওপর থেকে অন্তত একটি সেবা বাছাই করুন।");
+  const c = $("ncond").value.trim();
+  send("n", "নার্স ও যত্ন সেবার অনুরোধ", `*সেবা:* ${picked.join(", ")}\n*সময়:* ${$("nduty").value}` + (c ? `\n*রোগীর অবস্থা:* ${c}` : ""));
+};
+
+/* ----- অন্য যেকোনো কাজ ----- */
+$("oform").innerHTML = form("o", "কাজের বিবরণ",
+  `<label for="otype">কাজের ধরন</label><select id="otype">${OTHER_TYPES.map(t => `<option>${t}</option>`).join("")}</select>
+   <label for="odet">কাজটি কী, বিস্তারিত লিখুন</label><textarea id="odet" placeholder="যেমন: বিদ্যুৎ বিল জমা দিতে হবে, বিল নম্বর ..."></textarea>`, "কাজের অনুরোধ পাঠান");
+$("osend").onclick = () => {
+  const d = $("odet").value.trim();
+  if (!d) return showMsg("o", "কাজটি কী তা লিখুন।");
+  send("o", "অন্য কাজের অনুরোধ", `*কাজের ধরন:* ${$("otype").value}\n*বিবরণ:* ${d}`);
+};
+
+/* ----- পাতা বদলানো ----- */
+function show(name){
+  const id = ["bazar","nurse","other"].includes(name) ? name : "home";
+  ["home","bazar","nurse","other"].forEach(n => $("p-" + n).classList.toggle("show", n === id));
+  $("bar").classList.toggle("show", id === "bazar");
+  document.body.classList.toggle("hasbar", id === "bazar");
+  try { if (location.hash.slice(1) !== id) history.pushState(null, "", "#" + id); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+/* প্রতিটি বোতাম/কার্ড/লিংক ক্লিক করলে সরাসরি সেই পাতা খুলবে */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  show(a.getAttribute("href").slice(1));
+});
+window.addEventListener("popstate", () => show(location.hash.slice(1)));
+renderTabs(); renderItems(); renderSum(); show(location.hash.slice(1));
+</script>
+</body>
+</html>
